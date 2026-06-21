@@ -1,0 +1,94 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camera Bridge - Test</title>
+    <link rel="stylesheet" href="~/css/Camera.css" />
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <div class="header">
+            <span class="header-title">Camera Bridge Test</span>
+            <span id="bridge-status" class="badge badge-checking">Đang kiểm tra Bridge...</span>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <label class="label">Thiết bị</label>
+                <select id="cameras">
+                    <option value="">-- Chọn camera --</option>
+                </select>
+            </div>
+            <div class="toolbar-right">
+                <button id="btn-capture" class="btn btn-capture" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    Chụp ảnh
+                </button>
+                <button id="btn-record" class="btn btn-record" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                         fill="currentColor">
+                        <circle cx="12" cy="12" r="8" />
+                    </svg>
+                    Quay video
+                </button>
+                <span id="record-timer" class="record-timer" style="display:none">00:00</span>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="main">
+
+            <!-- Left: Video -->
+            <div class="panel panel-video">
+                <div class="panel-label">Xem trực tiếp</div>
+                <div class="video-wrap" id="videoContainer">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="bridgeCanvas" style="display:none;"></canvas>
+                    <div class="video-placeholder" id="placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        <p>Chọn camera để bắt đầu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Ảnh đã chụp -->
+            <div class="panel panel-photos">
+                <div class="panel-label">Ảnh đã chụp <span id="photo-count" class="count"></span></div>
+                <div class="photos-grid" id="photosGrid">
+                    <div class="photos-empty" id="photosEmpty">
+                        <p>Chưa có ảnh nào</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast" style="display:none;"></div>
+
+    </div>
+
+    <!-- Canvas ẩn dùng để chụp ảnh -->
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script src="~/js/CameraBidge.js"></script>
+    <script src="~/js/CameraTest.js"></script>
+
+</body>
+</html>
